@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's Available</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background: linear-gradient(135deg, #fef6e4 0%, #f3d2c1 50%, #d4a5a5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body:before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            background: rgba(255, 253, 247, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(139, 69, 19, 0.15);
+            border: 3px solid #e8dcc4;
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container:before {
+            content: '✿';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 2em;
+            color: #d4a5a5;
+            opacity: 0.4;
+        }
+
+        .container:after {
+            content: '✿';
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 2em;
+            color: #d4a5a5;
+            opacity: 0.4;
+        }
+
+        h1 {
+            text-align: center;
+            color: #8b5a3c;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: normal;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a67c52;
+            margin-bottom: 40px;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            color: #8b5a3c;
+            text-decoration: none;
+            margin-bottom: 25px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border: 2px solid #e8dcc4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateX(-5px);
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            color: #8b5a3c;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #d4a5a5;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        .list {
+            list-style: none;
+        }
+
+        .list-item {
+            background: linear-gradient(135deg, #fffef9 0%, #fef8f0 100%);
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            border: 2px solid #e8dcc4;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 90, 60, 0.08);
+            cursor: pointer;
+        }
+
+        .list-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 90, 60, 0.12);
+            border-color: #d4a5a5;
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+        }
+
+        .item-icon {
+            margin-right: 15px;
+            font-size: 1.5em;
+            filter: grayscale(20%) sepia(20%);
+        }
+
+        .item-text {
+            flex: 1;
+            color: #6b4423;
+            font-weight: 600;
+            font-size: 1.1em;
+            font-family: 'Georgia', serif;
+        }
+
+        .item-status {
+            font-size: 0.85em;
+            color: #7a9b76;
+            font-weight: 600;
+            margin-right: 15px;
+            background: rgba(122, 155, 118, 0.1);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .arrow-icon {
+            color: #d4a5a5;
+            font-size: 1.2em;
+        }
+
+        /* Detail page styles */
+        .detail-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .detail-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            filter: grayscale(20%) sepia(20%);
+        }
+
+        .detail-title {
+            color: #6b4423;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .detail-status {
+            display: inline-block;
+            color: #7a9b76;
+            background: rgba(122, 155, 118, 0.15);
+            padding: 8px 20px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            color: #8b5a3c;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #d4a5a5;
+        }
+
+        .sublist {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .sublist-item {
+            margin-bottom: 12px;
+        }
+
+        .sublist-header {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            color: #7a5c42;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(212, 165, 165, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .sublist-header:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateX(5px);
+            border-color: #d4a5a5;
+        }
+
+        .sublist-header:before {
+            content: "🌿";
+            margin-right: 12px;
+            font-size: 1.1em;
+        }
+
+        /* Sub-detail page (level 3) */
+        .sub-detail-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sub-detail-title {
+            color: #6b4423;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .sub-detail-subtitle {
+            color: #a67c52;
+            font-style: italic;
+        }
+
+        .detail-list {
+            list-style: none;
+        }
+
+        .detail-list-item {
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            color: #7a5c42;
+            font-size: 1em;
+            border: 1px solid rgba(212, 165, 165, 0.3);
+            display: flex;
+            align-items: center;
+            animation: fadeInSlide 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        .detail-list-item:nth-child(1) { animation-delay: 0.1s; }
+        .detail-list-item:nth-child(2) { animation-delay: 0.2s; }
+        .detail-list-item:nth-child(3) { animation-delay: 0.3s; }
+        .detail-list-item:nth-child(4) { animation-delay: 0.4s; }
+        .detail-list-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .detail-list-item:before {
+            content: "🌸";
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .detail-title {
+                font-size: 1.5em;
+            }
+
+            .sub-detail-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LEVEL 1: Main Page -->
+        <div id="mainPage">
+            <h1>✿ What's Available ✿</h1>
+            <p class="subtitle">~ handpicked treasures & offerings ~</p>
+
+            <div class="section">
+                <h2 class="section-title">🌾 Items Available</h2>
+                <ul class="list">
+                    <li class="list-item" onclick="showPage('gamingDetail')">
+                        <div class="item-header">
+                            <span class="item-icon">🎮</span>
+                            <span class="item-text">Gaming Console</span>
+                            <span class="item-status">Available</span>
+                            <span class="arrow-icon">→</span>
+                        </div>
+                    </li>
+                    <li class="list-item" onclick="showPage('phoneDetail')">
+                        <div class="item-header">
+                            <span class="item-icon">📱</span>
+                            <span class="item-text">Smartphone</span>
+                            <span class="item-status">Available</span>
+                            <span class="arrow-icon">→</span>
+                        </div>
+                    </li>
+                    <li class="list-item" onclick="showPage('laptopDetail')">
+                        <div class="item-header">
+                            <span class="item-icon">💻</span>
+                            <span class="item-text">Laptop</span>
+                            <span class="item-status">Available</span>
+                            <span class="arrow-icon">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🌸 Services Available</h2>
+                <ul class="list">
+                    <li class="list-item" onclick="showPage('designDetail')">
+                        <div class="item-header">
+                            <span class="item-icon">🎨</span>
+                            <span class="item-text">Graphic Design</span>
+                            <span class="item-status">Available</span>
+                            <span class="arrow-icon">→</span>
+                        </div>
+                    </li>
+                    <li class="list-item" onclick="showPage('writingDetail')">
+                        <div class="item-header">
+                            <span class="item-icon">📝</span>
+                            <span class="item-text">Content Writing</span>
+                            <span class="item-status">Available</span>
+                            <span class="arrow-icon">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LEVEL 2: Gaming Console Detail -->
+        <div id="gamingDetail" class="hidden">
+            <div class="back-button" onclick="showPage('mainPage')">← Back to all items</div>
+            <div class="detail-header">
+                <div class="detail-icon">🎮</div>
+                <h2 class="detail-title">Gaming Console</h2>
+                <span class="detail-status">Available</span>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Console Details</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('gamingPs5')">
+                            PlayStation 5
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('gamingControllers')">
+                            2 Controllers
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Games Included</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('gamingBundle')">
+                            5 Game Bundle
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: Gaming Sub-details -->
+        <div id="gamingPs5" class="hidden">
+            <div class="back-button" onclick="showPage('gamingDetail')">← Back to Gaming Console</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">🎮 PlayStation 5</h2>
+                <p class="sub-detail-subtitle">Next-gen gaming console</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Disc Edition</li>
+                <li class="detail-list-item">1TB Storage</li>
+                <li class="detail-list-item">4K Gaming at 120fps</li>
+                <li class="detail-list-item">Ray Tracing support</li>
+                <li class="detail-list-item">Ultra-high speed SSD</li>
+            </ul>
+        </div>
+
+        <div id="gamingControllers" class="hidden">
+            <div class="back-button" onclick="showPage('gamingDetail')">← Back to Gaming Console</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">🎮 Controllers</h2>
+                <p class="sub-detail-subtitle">DualSense wireless controllers</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">DualSense Wireless Technology</li>
+                <li class="detail-list-item">White color controller</li>
+                <li class="detail-list-item">Black color controller</li>
+                <li class="detail-list-item">Haptic feedback</li>
+                <li class="detail-list-item">Adaptive triggers</li>
+            </ul>
+        </div>
+
+        <div id="gamingBundle" class="hidden">
+            <div class="back-button" onclick="showPage('gamingDetail')">← Back to Gaming Console</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">🎮 Game Bundle</h2>
+                <p class="sub-detail-subtitle">5 amazing titles included</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Spider-Man: Miles Morales</li>
+                <li class="detail-list-item">Demon's Souls</li>
+                <li class="detail-list-item">Ratchet & Clank: Rift Apart</li>
+                <li class="detail-list-item">God of War Ragnarök</li>
+                <li class="detail-list-item">Horizon Forbidden West</li>
+            </ul>
+        </div>
+
+        <!-- LEVEL 2: Smartphone Detail -->
+        <div id="phoneDetail" class="hidden">
+            <div class="back-button" onclick="showPage('mainPage')">← Back to all items</div>
+            <div class="detail-header">
+                <div class="detail-icon">📱</div>
+                <h2 class="detail-title">Smartphone</h2>
+                <span class="detail-status">Available</span>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Device Specs</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('phoneSpecs')">
+                            iPhone 14 Pro
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('phoneStorage')">
+                            128GB Storage
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Accessories</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('phoneAccessories')">
+                            Protection Bundle
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: Phone Sub-details -->
+        <div id="phoneSpecs" class="hidden">
+            <div class="back-button" onclick="showPage('phoneDetail')">← Back to Smartphone</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">📱 iPhone 14 Pro</h2>
+                <p class="sub-detail-subtitle">Premium smartphone specs</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Deep Purple color</li>
+                <li class="detail-list-item">6.1" Super Retina XDR Display</li>
+                <li class="detail-list-item">ProMotion 120Hz refresh rate</li>
+                <li class="detail-list-item">A16 Bionic chip</li>
+                <li class="detail-list-item">48MP main camera</li>
+            </ul>
+        </div>
+
+        <div id="phoneStorage" class="hidden">
+            <div class="back-button" onclick="showPage('phoneDetail')">← Back to Smartphone</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">📱 Storage</h2>
+                <p class="sub-detail-subtitle">128GB internal storage</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">128GB built-in storage</li>
+                <li class="detail-list-item">Plenty of space for apps</li>
+                <li class="detail-list-item">Room for photos & videos</li>
+                <li class="detail-list-item">iCloud backup available</li>
+            </ul>
+        </div>
+
+        <div id="phoneAccessories" class="hidden">
+            <div class="back-button" onclick="showPage('phoneDetail')">← Back to Smartphone</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">📱 Protection Bundle</h2>
+                <p class="sub-detail-subtitle">Keep your phone safe</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Premium silicone case</li>
+                <li class="detail-list-item">Tempered glass screen protector</li>
+                <li class="detail-list-item">USB-C to Lightning cable</li>
+                <li class="detail-list-item">Charging adapter included</li>
+            </ul>
+        </div>
+
+        <!-- LEVEL 2: Laptop Detail -->
+        <div id="laptopDetail" class="hidden">
+            <div class="back-button" onclick="showPage('mainPage')">← Back to all items</div>
+            <div class="detail-header">
+                <div class="detail-icon">💻</div>
+                <h2 class="detail-title">Laptop</h2>
+                <span class="detail-status">Available</span>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Technical Specs</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('laptopSpecs')">
+                            MacBook Air M2
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('laptopRam')">
+                            16GB RAM
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('laptopStorage')">
+                            512GB SSD
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Extras</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('laptopExtras')">
+                            Laptop Sleeve
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: Laptop Sub-details -->
+        <div id="laptopSpecs" class="hidden">
+            <div class="back-button" onclick="showPage('laptopDetail')">← Back to Laptop</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">💻 MacBook Air M2</h2>
+                <p class="sub-detail-subtitle">Powerful & portable</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Midnight color</li>
+                <li class="detail-list-item">13.6" Liquid Retina display</li>
+                <li class="detail-list-item">M2 chip with 8-core CPU</li>
+                <li class="detail-list-item">10-core GPU</li>
+                <li class="detail-list-item">Fanless design</li>
+            </ul>
+        </div>
+
+        <div id="laptopRam" class="hidden">
+            <div class="back-button" onclick="showPage('laptopDetail')">← Back to Laptop</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">💻 Memory</h2>
+                <p class="sub-detail-subtitle">16GB unified memory</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">16GB unified memory</li>
+                <li class="detail-list-item">Fast multitasking</li>
+                <li class="detail-list-item">Smooth performance</li>
+                <li class="detail-list-item">Perfect for creative work</li>
+            </ul>
+        </div>
+
+        <div id="laptopStorage" class="hidden">
+            <div class="back-button" onclick="showPage('laptopDetail')">← Back to Laptop</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">💻 Storage</h2>
+                <p class="sub-detail-subtitle">512GB SSD storage</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Ultra-fast SSD</li>
+                <li class="detail-list-item">512GB capacity</li>
+                <li class="detail-list-item">Instant app launches</li>
+                <li class="detail-list-item">Quick file access</li>
+            </ul>
+        </div>
+
+        <div id="laptopExtras" class="hidden">
+            <div class="back-button" onclick="showPage('laptopDetail')">← Back to Laptop</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">💻 Laptop Sleeve</h2>
+                <p class="sub-detail-subtitle">Premium protection</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Genuine leather material</li>
+                <li class="detail-list-item">Soft interior padding</li>
+                <li class="detail-list-item">Perfect fit for MacBook Air</li>
+                <li class="detail-list-item">Brown vintage style</li>
+            </ul>
+        </div>
+
+        <!-- LEVEL 2: Design Detail -->
+        <div id="designDetail" class="hidden">
+            <div class="back-button" onclick="showPage('mainPage')">← Back to all items</div>
+            <div class="detail-header">
+                <div class="detail-icon">🎨</div>
+                <h2 class="detail-title">Graphic Design</h2>
+                <span class="detail-status">Available</span>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Design Services</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('designLogo')">
+                            Logo Design
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('designSocial')">
+                            Social Media Graphics
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('designBrand')">
+                            Brand Identity
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: Design Sub-details -->
+        <div id="designLogo" class="hidden">
+            <div class="back-button" onclick="showPage('designDetail')">← Back to Graphic Design</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">🎨 Logo Design</h2>
+                <p class="sub-detail-subtitle">Professional logo creation</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">3 unique concept variations</li>
+                <li class="detail-list-item">Unlimited revisions</li>
+                <li class="detail-list-item">All file formats (PNG, SVG, AI, PDF)</li>
+                <li class="detail-list-item">Color & black/white versions</li>
+                <li class="detail-list-item">Brand guide included</li>
+            </ul>
+        </div>
+
+        <div id="designSocial" class="hidden">
+            <div class="back-button" onclick="showPage('designDetail')">← Back to Graphic Design</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">🎨 Social Media Graphics</h2>
+                <p class="sub-detail-subtitle">Eye-catching social content</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Instagram posts & carousels</li>
+                <li class="detail-list-item">Story templates</li>
+                <li class="detail-list-item">Facebook cover images</li>
+                <li class="detail-list-item">Pinterest pins</li>
+                <li class="detail-list-item">Editable Canva templates</li>
+            </ul>
+        </div>
+
+        <div id="designBrand" class="hidden">
+            <div class="back-button" onclick="showPage('designDetail')">← Back to Graphic Design</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">🎨 Brand Identity</h2>
+                <p class="sub-detail-subtitle">Complete brand package</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Custom color palette (5-6 colors)</li>
+                <li class="detail-list-item">Typography guide & font pairings</li>
+                <li class="detail-list-item">Brand guidelines PDF</li>
+                <li class="detail-list-item">Logo usage examples</li>
+                <li class="detail-list-item">Business card design</li>
+            </ul>
+        </div>
+
+        <!-- LEVEL 2: Writing Detail -->
+        <div id="writingDetail" class="hidden">
+            <div class="back-button" onclick="showPage('mainPage')">← Back to all items</div>
+            <div class="detail-header">
+                <div class="detail-icon">📝</div>
+                <h2 class="detail-title">Content Writing</h2>
+                <span class="detail-status">Available</span>
+            </div>
+
+            <div class="category">
+                <h3 class="category-title">Writing Services</h3>
+                <ul class="sublist">
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('writingBlog')">
+                            Blog Posts
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('writingProduct')">
+                            Product Descriptions
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                    <li class="sublist-item">
+                        <div class="sublist-header" onclick="showPage('writingSeo')">
+                            SEO Copywriting
+                            <span class="arrow-icon" style="margin-left: auto;">→</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: Writing Sub-details -->
+        <div id="writingBlog" class="hidden">
+            <div class="back-button" onclick="showPage('writingDetail')">← Back to Content Writing</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">📝 Blog Posts</h2>
+                <p class="sub-detail-subtitle">Engaging article writing</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">500-2000 words per post</li>
+                <li class="detail-list-item">SEO optimized content</li>
+                <li class="detail-list-item">Thorough research included</li>
+                <li class="detail-list-item">Compelling headlines</li>
+                <li class="detail-list-item">2 revisions included</li>
+            </ul>
+        </div>
+
+        <div id="writingProduct" class="hidden">
+            <div class="back-button" onclick="showPage('writingDetail')">← Back to Content Writing</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">📝 Product Descriptions</h2>
+                <p class="sub-detail-subtitle">Conversion-focused copy</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Compelling product copy</li>
+                <li class="detail-list-item">Benefit-driven descriptions</li>
+                <li class="detail-list-item">Multiple length options</li>
+                <li class="detail-list-item">A/B testing variations</li>
+                <li class="detail-list-item">Keywords naturally integrated</li>
+            </ul>
+        </div>
+
+        <div id="writingSeo" class="hidden">
+            <div class="back-button" onclick="showPage('writingDetail')">← Back to Content Writing</div>
+            <div class="sub-detail-header">
+                <h2 class="sub-detail-title">📝 SEO Copywriting</h2>
+                <p class="sub-detail-subtitle">Rank higher on search engines</p>
+            </div>
+            <ul class="detail-list">
+                <li class="detail-list-item">Keyword research & analysis</li>
+                <li class="detail-list-item">Meta descriptions optimized</li>
+                <li class="detail-list-item">Header tag optimization</li>
+                <li class="detail-list-item">Internal linking strategy</li>
+                <li class="detail-list-item">Search intent focused</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const allPages = document.querySelectorAll('.container > div');
+            allPages.forEach(page => page.classList.add('hidden'));
+            
+            // Show requested page
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
